@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ArtProHub | Links</title>
+<meta name="description" content="ArtProHub, marketing esportivo. Flyers de jogo, motion e highlights para clubes, atletas e campeonatos. Orçamento pelo WhatsApp.">
+<meta name="theme-color" content="#0E0F12">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..900;1,62..125,400..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/lenis@1.3.15/dist/lenis.css">
+<script>
+  // Liga as entradas animadas. Se o script não marcar "ready" em 3s, mostra tudo sem animação.
+  document.documentElement.classList.add("js");
+  setTimeout(function(){var h=document.documentElement;if(!h.classList.contains("ready"))h.classList.remove("js")},3000);
+</script>
+<style>
+/* VOICE: vestiário antes do jogo; direto, pesado, confiante.
+   IDEA: a árvore de links como um matchday: hero com brasa laranja em movimento, flyers em leque, placar de serviços.
+   PICTURE: leque de três flyers reais sobre o mesh gradient laranja (WebGL) + cenas animadas em cada serviço.
+   COLOUR and TYPE: carvão #14161A / #0E0F12, laranja Bloco #F27A1A, branco; Archivo expandido Black itálico + Archivo.
+   LAYOUT: estrutura da página Encaixe (hero central, cards com cenas, passos, fechamento, rodapé em cortina) em coluna de link tree. */
+:root{color-scheme:dark;--bg:#0E0F12;--card:#14161A;--card2:#1A1C21;--line:#262930;--ink:#F4F4F2;--mute:#A3A7AE;--or:#F27A1A;--or2:#FF9A45;--ease:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:84px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+img{max-width:100%}
+.x{font-stretch:125%;font-weight:900;font-style:italic;letter-spacing:-.01em;text-transform:uppercase}
+.t-or{color:var(--or)}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:12px;top:-60px;z-index:50;background:var(--or);color:#14161A;padding:10px 14px;border-radius:10px;font-weight:800}
+.skip:focus{top:12px}
+:focus-visible{outline:3px solid var(--or2);outline-offset:3px}
+
+/* faixas a 61° do padrão Bloco */
+.stripes{background-image:repeating-linear-gradient(-61deg,transparent 0 46px,rgba(242,122,26,.06) 46px 48px)}
+
+/* rolagem de texto no hover (data-text-roll) */
+.roll{display:inline-flex;flex-direction:column;overflow:hidden;height:1.25em;line-height:1.25;vertical-align:top}
+.roll>span{display:block;transition:transform .45s var(--ease)}
+a:hover .roll>span,a:focus-visible .roll>span{transform:translateY(-100%)}
+
+/* topo */
+.header{position:fixed;inset:12px 12px auto;z-index:20;display:flex;justify-content:center;pointer-events:none}
+.header__bar{pointer-events:auto;display:flex;align-items:center;gap:14px;width:min(1100px,100%);padding:8px 8px 8px 14px;border-radius:16px;
+  background:rgba(20,22,26,.72);backdrop-filter:blur(14px) saturate(1.3);-webkit-backdrop-filter:blur(14px) saturate(1.3);border:1px solid rgba(255,255,255,.07)}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo svg{width:34px;height:34px;flex:none}
+.logo b{font-size:16px;line-height:1}
+.header__nav{display:flex;gap:22px;margin-left:auto;font-size:14px;font-weight:600;color:var(--mute)}
+.header__nav a{text-decoration:none}
+.header__nav a:hover{color:var(--ink)}
+.hbtn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:11px;background:var(--or);color:#14161A;font-weight:800;text-decoration:none;font-size:14px}
+.hbtn:hover{background:var(--or2)}
+@media(max-width:760px){.header__nav{display:none}.hbtn{margin-left:auto}}
+
+/* hero */
+.hero{position:relative;padding:120px max(5vw,16px) 0;text-align:center;isolation:isolate}
+.hero__bg{position:absolute;left:0;top:0;width:100%;z-index:-1;pointer-events:none}
+.hero::before{content:"";position:absolute;inset:0;z-index:-2;background-image:repeating-linear-gradient(-61deg,transparent 0 46px,rgba(242,122,26,.05) 46px 48px)}
+.hero__mark{width:64px;height:64px;margin:0 auto 18px;display:block}
+.hero__title{font-size:clamp(40px,7.4vw,92px);line-height:.98;margin:0 auto 16px;max-width:13ch;text-wrap:balance}
+.hero__sub{margin:0 auto 28px;color:var(--mute);font-size:clamp(16px,1.6vw,18px);max-width:46ch;text-wrap:balance}
+
+.links{display:grid;gap:12px;width:min(560px,100%);margin:0 auto;text-align:left}
+.lk{display:flex;align-items:center;gap:14px;min-height:68px;padding:12px 16px 12px 12px;border-radius:16px;text-decoration:none;
+  border:1.5px solid var(--line);background:rgba(26,28,33,.86);backdrop-filter:blur(6px);position:relative;overflow:hidden;
+  transition:transform .3s var(--ease),border-color .2s,background .2s}
+.lk:hover{border-color:var(--or);transform:translateY(-3px)}
+.lk .ic{width:44px;height:44px;border-radius:11px;display:grid;place-items:center;flex:none;background:#262930;color:var(--ink)}
+.lk .ic svg{width:22px;height:22px}
+.lk .t{flex:1;line-height:1.25}
+.lk .t b{display:block;font-size:16px}
+.lk .t small{display:block;font-size:13px;color:var(--mute);margin-top:2px}
+.lk .go{width:22px;height:22px;flex:none;transition:transform .3s var(--ease)}
+.lk:hover .go{transform:translateX(4px)}
+.lk--main{background:var(--or);border-color:var(--or);color:#14161A;min-height:80px}
+.lk--main::after{content:"";position:absolute;right:-10px;top:0;bottom:0;width:130px;pointer-events:none;
+  background:repeating-linear-gradient(-61deg,transparent 0 12px,rgba(20,22,26,.15) 12px 18px)}
+.lk--main .ic{background:#14161A;color:var(--or)}
+.lk--main .t b{font-size:clamp(18px,2.2vw,21px)}
+.lk--main .t small{color:#3A2410;font-weight:700}
+.lk--main:hover{background:var(--or2);border-color:var(--or2)}
+.lk--main .pulse{position:absolute;inset:0;border-radius:inherit;box-shadow:0 0 0 0 rgba(242,122,26,.6);animation:pulse 2.4s infinite;pointer-events:none}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(242,122,26,.55)}70%{box-shadow:0 0 0 16px rgba(242,122,26,0)}100%{box-shadow:0 0 0 0 rgba(242,122,26,0)}}
+.links__pair{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.links__pair .lk{min-height:62px}
+@media(max-width:340px){.links__pair{grid-template-columns:1fr}}
+
+.hero__trust{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 22px;margin:22px auto 0;padding:0;list-style:none;font-size:13px;font-weight:600;color:var(--mute)}
+.hero__trust li{display:flex;align-items:center;gap:8px}
+.hero__trust li::before{content:"";width:10px;height:10px;background:var(--or);clip-path:polygon(25% 0,100% 0,75% 100%,0 100%)}
+
+.fan{position:relative;height:clamp(330px,42vw,520px);width:min(760px,100%);margin:44px auto 0}
+.fan img{position:absolute;bottom:0;left:50%;width:clamp(150px,19vw,250px);aspect-ratio:9/16;object-fit:cover;border-radius:14px;
+  box-shadow:0 26px 60px rgba(0,0,0,.6);border:2px solid #14161A;transform-origin:50% 100%}
+.fan img:nth-child(1){translate:-115% 0;rotate:-10deg}
+.fan img:nth-child(2){translate:15% 0;rotate:10deg}
+.fan img:nth-child(3){translate:-50% -6%;z-index:2;width:clamp(170px,22vw,285px)}
+.tag{position:absolute;left:max(0px,calc(50% - 380px));bottom:16%;z-index:3;background:#14161A;border:1px solid var(--line);border-radius:14px;padding:12px 16px;line-height:1;text-align:left;box-shadow:0 16px 40px rgba(0,0,0,.5)}
+.tag b{display:block;font-size:clamp(30px,4vw,44px);color:var(--or)}
+.tag span{font-size:12px;color:var(--mute);font-weight:600}
+@media(max-width:600px){.tag{left:0;bottom:8%}}
+
+/* seções */
+main{position:relative;z-index:1;background:var(--bg)}
+.sec{padding:clamp(72px,10vw,140px) max(5vw,16px) 0;max-width:1180px;margin:0 auto}
+.sec__title{font-size:clamp(32px,5vw,58px);line-height:1;margin:0 0 14px;max-width:16ch;text-wrap:balance}
+.sec__text{margin:0 0 36px;color:var(--mute);font-size:17px;max-width:52ch}
+
+/* cards com cenas */
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
+.card--wide{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);align-items:stretch}
+.panel{position:relative;background:#101215;aspect-ratio:400/260;overflow:hidden}
+.panel::before{content:"";position:absolute;inset:0;background-image:repeating-linear-gradient(-61deg,transparent 0 30px,rgba(242,122,26,.05) 30px 32px)}
+.card--wide .panel{aspect-ratio:auto;min-height:300px}
+.art{position:absolute;inset:0;width:100%;height:100%}
+.card-copy{padding:22px 24px 26px;position:relative;flex:1}
+.card--wide .card-copy{display:flex;flex-direction:column;justify-content:center;padding:32px}
+.card-copy h3{font-size:clamp(20px,2.2vw,26px);line-height:1.05;margin:0 0 8px}
+.card-copy p{margin:0;color:var(--mute);max-width:42ch}
+.card-copy ul{margin:16px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+.card-copy li{font-size:13px;font-weight:700;padding:7px 12px;border-radius:999px;border:1.5px solid var(--line);color:var(--ink)}
+.corner{position:absolute;right:18px;top:18px;width:38px;height:38px;border-radius:10px;background:var(--or);color:#14161A;display:grid;place-items:center}
+.card--wide .corner{top:24px;right:24px}
+.corner svg{width:20px;height:20px}
+.card-copy h3{padding-right:48px}
+@media(max-width:760px){.cards{grid-template-columns:1fr}.card--wide{grid-template-columns:1fr}.card--wide .panel{min-height:0;aspect-ratio:400/260}.card--wide .card-copy{padding:22px 24px 26px}}
+
+/* galeria */
+.gal__head{display:flex;align-items:end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.gal__head .sec__text{margin-bottom:24px}
+.gnav{display:flex;gap:8px;margin-bottom:24px}
+.gnav button{width:48px;height:48px;border-radius:13px;border:1.5px solid var(--line);background:var(--card2);color:var(--ink);cursor:pointer;display:grid;place-items:center;transition:border-color .2s,background .2s}
+.gnav button:hover{border-color:var(--or);background:#22252B}
+.gnav svg{width:20px;height:20px}
+.rail{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px max(5vw,16px) 18px;margin:0 calc(-1 * max(5vw,16px));scrollbar-width:none;overscroll-behavior-x:contain}
+.rail::-webkit-scrollbar{display:none}
+.rail figure{flex:0 0 clamp(200px,24vw,270px);margin:0;scroll-snap-align:start;scroll-margin-left:max(5vw,16px)}
+.rail .ph{overflow:hidden;border-radius:14px;border:1px solid var(--line)}
+.rail img{display:block;width:100%;aspect-ratio:9/16;object-fit:cover;transition:transform .6s var(--ease)}
+.rail figure:hover img{transform:scale(1.04)}
+.rail figcaption{font-size:13px;color:var(--mute);margin-top:10px;font-weight:600;line-height:1.35}
+.rail figcaption b{color:var(--ink);display:block;font-size:15px}
+
+/* passos */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:0;padding:0;list-style:none}
+.step{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px 24px 28px;position:relative;overflow:hidden}
+.step__n{display:block;height:1em;overflow:hidden;font-size:clamp(64px,8vw,96px);line-height:1;color:var(--or);margin-bottom:18px}
+.step__n span{display:block}
+.step h3{font-size:21px;line-height:1.1;margin:0 0 6px}
+.step p{margin:0;color:var(--mute)}
+.step::after{content:"";position:absolute;right:-30px;top:-30px;width:120px;height:120px;background:repeating-linear-gradient(-61deg,transparent 0 10px,rgba(242,122,26,.12) 10px 14px);border-radius:50%}
+@media(max-width:860px){.steps{grid-template-columns:1fr}}
+
+/* fechamento */
+.closing{text-align:center;padding-bottom:clamp(80px,10vw,140px)}
+.closing .sec__title{margin-inline:auto;max-width:14ch;font-size:clamp(36px,6vw,72px)}
+.closing .sec__text{margin-inline:auto}
+.cta{display:inline-flex;align-items:center;gap:12px;min-height:60px;padding:0 26px;border-radius:14px;background:var(--or);color:#14161A;text-decoration:none;font-weight:900;font-size:17px;transition:background .2s,transform .3s var(--ease)}
+.cta:hover{background:var(--or2);transform:translateY(-2px)}
+.cta svg{width:22px;height:22px}
+.closing__note{margin:18px 0 0;font-size:13px;color:var(--mute);font-weight:600}
+
+/* rodapé em cortina */
+.curtain-wrap{position:relative;clip-path:inset(0)}
+.footer{position:fixed;left:0;right:0;bottom:0;background:var(--or);color:#14161A;overflow:hidden}
+.footer::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(-61deg,transparent 0 34px,rgba(20,22,26,.09) 34px 46px)}
+.footer__content{position:relative;max-width:1180px;margin:0 auto;padding:44px max(5vw,16px) 0}
+.footer__top{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:flex-start}
+.footer .logo b span{color:#fff}
+.footer__nav{display:flex;flex-wrap:wrap;gap:10px 26px;font-weight:800}
+.footer__nav a{text-decoration:none;min-height:44px;display:inline-flex;align-items:center}
+.footer__bottom{display:flex;justify-content:space-between;gap:8px 24px;flex-wrap:wrap;margin-top:18px;font-size:13px;font-weight:600}
+.footer__bottom p{margin:0}
+.footer__mark{position:relative;margin:0;padding:0 max(2vw,8px);font-size:clamp(40px,11.2vw,165px);line-height:.82;color:#14161A;white-space:nowrap;text-align:center;overflow:hidden;padding-top:.06em}
+.footer__mark span{display:inline-block}
+
+/* entradas (só com JS) */
+.js [data-reveal]{opacity:0;transform:translateY(28px)}
+.js [data-split-load],.js [data-text-reveal]{visibility:hidden}
+.js .fan img,.js .tag,.js .links>*,.js .hero__trust,.js .hero__mark{opacity:0}
+@media(prefers-reduced-motion:reduce){.lk--main .pulse{animation:none}*{transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="logo" viewBox="0 0 100 100">
+      <mask id="m15" maskUnits="userSpaceOnUse" x="-10" y="-10" width="120" height="120"><rect width="100" height="100" rx="18" fill="#fff"/><path d="M80 -6 L106 -6 L106 46.8 Z" fill="#000"/><path d="M69 -6 L73.5 -6 L106 52 L106 60 L69 -6 Z" fill="#000"/></mask>
+      <rect width="100" height="100" rx="18" fill="#F27A1A" mask="url(#m15)"/>
+      <g transform="translate(11.12 81.56) skewX(-12)"><path d="M0.736 0 31.372 -63.296H56.396L87.032 0H62.652L58.88 -8.372H27.876L24.196 0ZM34.776 -24.104H51.98L47.564 -34.776Q47.288 -35.512 46.828 -36.754Q46.368 -37.996 45.816 -39.56Q45.264 -41.124 44.758 -42.688Q44.252 -44.252 43.792 -45.54H43.148Q42.596 -43.976 41.86 -41.952Q41.124 -39.928 40.434 -37.996Q39.744 -36.064 39.192 -34.776Z" fill="#14161A"/></g>
+    </symbol>
+    <symbol id="logoDark" viewBox="0 0 100 100">
+      <mask id="m16" maskUnits="userSpaceOnUse" x="-10" y="-10" width="120" height="120"><rect width="100" height="100" rx="18" fill="#fff"/><path d="M80 -6 L106 -6 L106 46.8 Z" fill="#000"/><path d="M69 -6 L73.5 -6 L106 52 L106 60 L69 -6 Z" fill="#000"/></mask>
+      <rect width="100" height="100" rx="18" fill="#14161A" mask="url(#m16)"/>
+      <g transform="translate(11.12 81.56) skewX(-12)"><path d="M0.736 0 31.372 -63.296H56.396L87.032 0H62.652L58.88 -8.372H27.876L24.196 0ZM34.776 -24.104H51.98L47.564 -34.776Q47.288 -35.512 46.828 -36.754Q46.368 -37.996 45.816 -39.56Q45.264 -41.124 44.758 -42.688Q44.252 -44.252 43.792 -45.54H43.148Q42.596 -43.976 41.86 -41.952Q41.124 -39.928 40.434 -37.996Q39.744 -36.064 39.192 -34.776Z" fill="#F27A1A"/></g>
+    </symbol>
+    <symbol id="wa" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" d="M4.5 19.5l1.1-3.6A8.2 8.2 0 1 1 8.4 18.6z"/><path fill="currentColor" d="M9 8.2c.3-.4.7-.4 1-.1l.8 1.6c.1.3 0 .5-.2.7l-.5.5c.5 1.1 1.4 2 2.5 2.5l.5-.5c.2-.2.5-.3.7-.2l1.6.8c.3.2.3.6 0 1-.6.8-1.5 1-2.4.7a7.3 7.3 0 0 1-4.6-4.6c-.3-.9-.1-1.8.6-2.4z"/></symbol>
+    <symbol id="ig" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.2" cy="6.8" r="1.2" fill="currentColor"/></symbol>
+    <symbol id="th" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M16.6 10.6c-.4-2.4-2-3.6-4.4-3.6-3 0-4.9 2.2-4.9 5.1 0 3.1 1.9 5.2 4.9 5.2 2.4 0 4.3-1.4 4.3-3.5 0-1.8-1.5-2.9-3.6-2.9-1.8 0-3 .9-3 2.1 0 1.1 1 1.9 2.3 1.9 2.1 0 3.4-1.7 3.4-4.6"/><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M19.5 8.5C18.4 4.9 15.6 3 12 3 6.8 3 3.5 6.6 3.5 12s3.3 9 8.5 9c4.1 0 7.3-2.4 7.9-5.9"/></symbol>
+    <symbol id="arr" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M5 12h13M13 6l6 6-6 6"/></symbol>
+    <symbol id="arl" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" d="M19 12H6M11 6l-6 6 6 6"/></symbol>
+    <symbol id="i-flyer" viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="18" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M6 14l12-5" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></symbol>
+    <symbol id="i-ball" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 8l3.3 2.4-1.3 3.9h-4l-1.3-3.9z" fill="currentColor"/></symbol>
+    <linearGradient id="gOr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FF9A45"/><stop offset="1" stop-color="#D9600A"/></linearGradient>
+    <filter id="fSh" x="-30%" y="-30%" width="160%" height="170%"><feDropShadow dx="0" dy="10" stdDeviation="10" flood-color="#000" flood-opacity=".5"/></filter>
+    <clipPath id="cFlyer"><rect x="0" y="0" width="118" height="210" rx="10"/></clipPath>
+    <clipPath id="cPhone"><rect x="5" y="5" width="112" height="206" rx="16"/></clipPath>
+  </defs>
+</svg>
+
+<header class="header">
+  <div class="header__bar">
+    <a class="logo" href="#topo" aria-label="ArtProHub, voltar ao início"><svg aria-hidden="true"><use href="#logo"/></svg><b class="x">ARTPRO<span class="t-or">HUB</span></b></a>
+    <nav class="header__nav" aria-label="Seções">
+      <a href="#servicos" data-text-roll>Serviços</a>
+      <a href="#flyers" data-text-roll>Flyers</a>
+      <a href="#como-pedir" data-text-roll>Como pedir</a>
+    </nav>
+    <a class="hbtn" href="https://wa.me/5521985146360?text=Ol%C3%A1.+Boa+tarde.+Gostaria+de+fazer+um+or%C3%A7amento%3F" target="_blank" rel="noopener" data-text-roll>Orçamento</a>
+  </div>
+</header>
+
+<main id="conteudo" tabindex="-1">
+  <section class="hero" id="topo" aria-labelledby="hero-title">
+    <canvas class="hero__bg" data-hero-bg aria-hidden="true"></canvas>
+    <svg class="hero__mark" role="img" aria-label="Símbolo ArtProHub"><use href="#logo"/></svg>
+    <h1 class="hero__title x" id="hero-title" data-split-load>Tudo pra alavancar sua <span class="t-or">carreira</span></h1>
+    <p class="hero__sub" data-split-load>Marketing esportivo para clubes, atletas e campeonatos. Flyers, motion e highlights com cara de jogo grande.</p>
+
+    <nav class="links" aria-label="Links principais">
+      <a class="lk lk--main" href="https://wa.me/5521985146360?text=Ol%C3%A1.+Boa+tarde.+Gostaria+de+fazer+um+or%C3%A7amento%3F" target="_blank" rel="noopener">
+        <span class="pulse" aria-hidden="true"></span>
+        <span class="ic"><svg aria-hidden="true"><use href="#wa"/></svg></span>
+        <span class="t"><b class="x">Faça já seu orçamento</b><small>WhatsApp · (21) 98514-6360</small></span>
+        <svg class="go" aria-hidden="true"><use href="#arr"/></svg>
+      </a>
+      <a class="lk" href="https://wa.me/5521995810073?text=Ol%C3%A1.+Boa+tarde.+Gostaria+de+fazer+um+or%C3%A7amento%3F" target="_blank" rel="noopener">
+        <span class="ic"><svg aria-hidden="true"><use href="#wa"/></svg></span>
+        <span class="t"><b>Não conseguiu no outro link?</b><small>Faça neste · (21) 99581-0073</small></span>
+        <svg class="go" aria-hidden="true"><use href="#arr"/></svg>
+      </a>
+      <div class="links__pair">
+        <a class="lk" href="https://www.instagram.com/artprohub/" target="_blank" rel="noopener">
+          <span class="ic"><svg aria-hidden="true"><use href="#ig"/></svg></span>
+          <span class="t"><b>Instagram</b><small>@artprohub</small></span>
+        </a>
+        <a class="lk" href="https://www.threads.net/@artprohub" target="_blank" rel="noopener">
+          <span class="ic"><svg aria-hidden="true"><use href="#th"/></svg></span>
+          <span class="t"><b>Threads</b><small>@artprohub</small></span>
+        </a>
+      </div>
+    </nav>
+
+    <ul class="hero__trust">
+      <li>+600 trabalhos entregues</li>
+      <li>Clubes, atletas e campeonatos</li>
+      <li>Rio de Janeiro, RJ</li>
+    </ul>
+
+    <div class="fan" aria-hidden="true">
+      <img src="img/a00.jpg" alt="">
+      <img src="img/a10.jpg" alt="">
+      <img src="img/a02.jpg" alt="">
+      <div class="tag"><b class="x">+600</b><span>trabalhos entregues</span></div>
+    </div>
+  </section>
+
+  <section class="sec" id="servicos" aria-labelledby="sv-title">
+    <h2 class="sec__title x" id="sv-title" data-text-reveal>Sua arte com <span class="t-or">cara de jogo grande.</span></h2>
+    <p class="sec__text" data-text-reveal>Do anúncio da partida ao lance que roda no feed. O padrão de quem já entregou mais de 600 trabalhos.</p>
+
+    <div class="cards">
+      <article class="card card--wide" data-reveal>
+        <div class="panel" aria-hidden="true">
+          <svg class="art" viewBox="0 0 400 260" preserveAspectRatio="xMidYMid meet" data-scene="flyer">
+            <g transform="translate(58 25)">
+              <g class="fl" filter="url(#fSh)">
+                <g clip-path="url(#cFlyer)">
+                  <rect width="118" height="210" fill="#14161A"/>
+                  <image class="fl-img" href="img/a01.jpg" width="118" height="210" preserveAspectRatio="xMidYMid slice"/>
+                  <path class="fl-band" d="M-20 150 L160 96 L160 128 L-20 182Z" fill="#F27A1A" opacity=".92"/>
+                </g>
+                <rect width="118" height="210" rx="10" fill="none" stroke="#2c2f36"/>
+              </g>
+            </g>
+            <g class="stamp" transform="translate(150 54)">
+              <g class="stamp-in">
+                <rect x="-6" y="-16" width="112" height="28" rx="6" fill="#F27A1A"/>
+                <text x="50" y="3.5" text-anchor="middle" font-family="Archivo" font-size="13" font-weight="900" font-style="italic" fill="#14161A" style="font-stretch:125%">DIA DE JOGO</text>
+              </g>
+            </g>
+            <g transform="translate(204 92)">
+              <g class="vs">
+                <rect width="170" height="64" rx="12" fill="#1A1C21" stroke="#2c2f36"/>
+                <text class="tA" x="14" y="41" font-family="Archivo" font-size="22" font-weight="900" font-style="italic" fill="#F4F4F2" style="font-stretch:125%">FLA</text>
+                <text class="tX" x="85" y="40" text-anchor="middle" font-family="Archivo" font-size="16" font-weight="900" font-style="italic" fill="#F27A1A">x</text>
+                <text class="tB" x="156" y="41" text-anchor="end" font-family="Archivo" font-size="22" font-weight="900" font-style="italic" fill="#F4F4F2" style="font-stretch:125%">BAN</text>
+              </g>
+            </g>
+            <g transform="translate(204 168)">
+              <g class="chip1"><rect width="92" height="26" rx="13" fill="none" stroke="#F27A1A" stroke-width="1.5"/><text x="46" y="17.5" text-anchor="middle" font-family="Archivo" font-size="11" font-weight="800" fill="#F27A1A">COPA RIO</text></g>
+              <g class="chip2" transform="translate(102 0)"><rect width="60" height="26" rx="13" fill="#262930"/><text x="30" y="17.5" text-anchor="middle" font-family="Archivo" font-size="11" font-weight="800" fill="#F4F4F2">SUB-17</text></g>
+            </g>
+          </svg>
+        </div>
+        <div class="card-copy">
+          <h3 class="x">Flyers de jogo</h3>
+          <p>Matchday, escalação, resultado e convocação. A arte sai com a identidade do atleta e do clube.</p>
+          <ul><li>Matchday</li><li>Resultado</li><li>Convocação</li><li>Contrato</li></ul>
+          <span class="corner" aria-hidden="true"><svg><use href="#i-flyer"/></svg></span>
+        </div>
+      </article>
+
+      <article class="card" data-reveal>
+        <div class="panel" aria-hidden="true">
+          <svg class="art" viewBox="0 0 400 260" preserveAspectRatio="xMidYMid meet" data-scene="motion">
+            <g transform="translate(40 22)">
+              <rect width="122" height="216" rx="20" fill="#0b0c0f" stroke="#2c2f36" filter="url(#fSh)"/>
+              <g clip-path="url(#cPhone)">
+                <rect x="5" y="5" width="112" height="206" fill="#14161A"/>
+                <g class="m-stripes" opacity=".9">
+                  <path d="M-40 160 L160 60 L160 76 L-40 176Z" fill="#F27A1A"/>
+                  <path d="M-40 186 L160 86 L160 94 L-40 194Z" fill="#F27A1A" opacity=".5"/>
+                </g>
+                <g class="m-logo" transform="translate(61 96)"><use href="#logo" x="-26" y="-26" width="52" height="52"/></g>
+                <rect x="15" y="190" width="92" height="4" rx="2" fill="#262930"/>
+                <rect class="m-prog" x="15" y="190" width="92" height="4" rx="2" fill="#F27A1A"/>
+              </g>
+            </g>
+            <g transform="translate(190 64)">
+              <text x="0" y="0" font-family="Archivo" font-size="11" font-weight="800" fill="#A3A7AE">LINHA DO TEMPO</text>
+              <g transform="translate(0 16)">
+                <rect width="170" height="22" rx="6" fill="#1A1C21"/><rect class="tr1" x="4" y="4" width="70" height="14" rx="4" fill="#F27A1A"/>
+                <rect y="30" width="170" height="22" rx="6" fill="#1A1C21"/><rect class="tr2" x="50" y="34" width="90" height="14" rx="4" fill="#A3A7AE" opacity=".55"/>
+                <rect y="60" width="170" height="22" rx="6" fill="#1A1C21"/><rect class="tr3" x="96" y="64" width="70" height="14" rx="4" fill="#FF9A45" opacity=".8"/>
+                <g class="k"><path d="M38 -8l4 4-4 4-4-4z" fill="#F4F4F2"/><path d="M110 -8l4 4-4 4-4-4z" fill="#F4F4F2"/></g>
+                <g class="m-head"><rect x="-1" y="-6" width="2" height="96" fill="#F4F4F2"/><circle cy="-8" r="4" fill="#F4F4F2"/></g>
+              </g>
+              <g transform="translate(0 128)"><rect width="76" height="28" rx="14" fill="#F27A1A"/><text x="38" y="18.5" text-anchor="middle" font-family="Archivo" font-size="11" font-weight="900" fill="#14161A">REELS 9:16</text></g>
+            </g>
+          </svg>
+        </div>
+        <div class="card-copy">
+          <h3 class="x">Motion</h3>
+          <p>Artes animadas para feed, stories e Reels. O flyer ganha movimento e prende o olho.</p>
+          <span class="corner" aria-hidden="true"><svg><use href="#i-play"/></svg></span>
+        </div>
+      </article>
+
+      <article class="card" data-reveal>
+        <div class="panel" aria-hidden="true">
+          <svg class="art" viewBox="0 0 400 260" preserveAspectRatio="xMidYMid meet" data-scene="high">
+            <g stroke="#F4F4F2" stroke-opacity=".14" stroke-width="2" fill="none">
+              <rect x="30" y="24" width="340" height="160" rx="6"/>
+              <path d="M200 24v160"/><circle cx="200" cy="104" r="32"/>
+              <rect x="318" y="64" width="52" height="80"/><rect x="346" y="84" width="24" height="40"/>
+            </g>
+            <rect class="net" x="370" y="84" width="10" height="40" fill="#F27A1A" opacity="0"/>
+            <path class="trail" d="M118 150 C190 40 300 50 362 102" fill="none" stroke="#F27A1A" stroke-width="2.5" stroke-dasharray="2 8" stroke-linecap="round"/>
+            <g class="ball" transform="translate(362 102)"><circle r="8" fill="#F4F4F2"/><path d="M0 -3.5l3.3 2.4-1.3 3.9h-4l-1.3-3.9z" fill="#14161A"/></g>
+            <g class="gol" transform="translate(286 62)"><g class="gol-in"><rect x="-38" y="-18" width="76" height="34" rx="8" fill="#F27A1A"/><text y="7" text-anchor="middle" font-family="Archivo" font-size="20" font-weight="900" font-style="italic" fill="#14161A" style="font-stretch:125%">GOL!</text></g></g>
+            <g transform="translate(30 200)">
+              <rect width="340" height="40" rx="8" fill="#1A1C21"/>
+              <rect x="6" y="6" width="100" height="28" rx="5" fill="#262930"/><rect x="120" y="6" width="100" height="28" rx="5" fill="#2c2f36"/><rect x="234" y="6" width="100" height="28" rx="5" fill="#262930"/>
+              <path d="M50 14l9 6-9 6z M164 14l9 6-9 6z M278 14l9 6-9 6z" fill="#A3A7AE"/>
+              <g class="h-head"><rect x="-1" y="-4" width="3" height="48" rx="1.5" fill="#F27A1A"/></g>
+            </g>
+          </svg>
+        </div>
+        <div class="card-copy">
+          <h3 class="x">Highlights</h3>
+          <p>Os melhores lances editados para mostrar seu jogo a clubes, empresários e torcida.</p>
+          <span class="corner" aria-hidden="true"><svg><use href="#i-ball"/></svg></span>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section class="sec" id="flyers" aria-labelledby="gal-title">
+    <div class="gal__head">
+      <div>
+        <h2 class="sec__title x" id="gal-title" data-text-reveal>Flyers <span class="t-or">esportivos</span></h2>
+        <p class="sec__text" data-text-reveal>Artes prontas de atletas que a gente atende.</p>
+      </div>
+      <div class="gnav" data-reveal><button type="button" id="prev" aria-label="Flyer anterior"><svg aria-hidden="true"><use href="#arl"/></svg></button><button type="button" id="next" aria-label="Próximo flyer"><svg aria-hidden="true"><use href="#arr"/></svg></button></div>
+    </div>
+    <div class="rail" id="rail" tabindex="0" role="region" aria-label="Portfólio de flyers" data-lenis-prevent-horizontal></div>
+  </section>
+
+  <section class="sec" id="como-pedir" aria-labelledby="st-title">
+    <h2 class="sec__title x" id="st-title" data-text-reveal>Pediu, <span class="t-or">tá em campo.</span></h2>
+    <p class="sec__text" data-text-reveal>Tudo pelo WhatsApp, sem formulário e sem complicação.</p>
+    <ol class="steps">
+      <li class="step" data-reveal><span class="step__n x" aria-hidden="true" data-roller="1"><span>1</span></span><h3 class="x">Chama no WhatsApp</h3><p>Conta se é jogo, título, convocação ou contrato.</p></li>
+      <li class="step" data-reveal><span class="step__n x" aria-hidden="true" data-roller="2"><span>2</span></span><h3 class="x">Manda as informações</h3><p>Foto, escudos, data e local. A gente cuida do resto.</p></li>
+      <li class="step" data-reveal><span class="step__n x" aria-hidden="true" data-roller="3"><span>3</span></span><h3 class="x">Recebe a arte pronta</h3><p>No formato certo para postar no feed e nos stories.</p></li>
+    </ol>
+  </section>
+
+  <section class="sec closing" aria-labelledby="cl-title">
+    <h2 class="sec__title x" id="cl-title" data-text-reveal>Bora colocar sua marca <span class="t-or">em campo?</span></h2>
+    <p class="sec__text" data-text-reveal>Clubes, atletas e campeonatos. Chama a gente e pede o seu orçamento.</p>
+    <a class="cta" href="https://wa.me/5521985146360?text=Ol%C3%A1.+Boa+tarde.+Gostaria+de+fazer+um+or%C3%A7amento%3F" target="_blank" rel="noopener" data-reveal><svg aria-hidden="true"><use href="#wa"/></svg>Pedir orçamento</a>
+    <p class="closing__note" data-reveal>WhatsApp (21) 98514-6360 · ou (21) 99581-0073</p>
+  </section>
+</main>
+
+<div class="curtain-wrap" data-curtain-wrap>
+  <footer class="footer" data-curtain>
+    <div class="footer__content">
+      <div class="footer__top">
+        <a class="logo" href="#topo" aria-label="ArtProHub, voltar ao início"><svg aria-hidden="true"><use href="#logoDark"/></svg><b class="x">ARTPRO<span>HUB</span></b></a>
+        <nav class="footer__nav" aria-label="Rodapé">
+          <a href="https://wa.me/5521985146360?text=Ol%C3%A1.+Boa+tarde.+Gostaria+de+fazer+um+or%C3%A7amento%3F" target="_blank" rel="noopener" data-text-roll>WhatsApp</a>
+          <a href="https://www.instagram.com/artprohub/" target="_blank" rel="noopener" data-text-roll>Instagram</a>
+          <a href="https://www.threads.net/@artprohub" target="_blank" rel="noopener" data-text-roll>Threads</a>
+          <a href="#topo" data-text-roll>Voltar ao topo</a>
+        </nav>
+      </div>
+      <div class="footer__bottom">
+        <p>© 2026 ArtProHub · Marketing esportivo</p>
+        <p>Rio de Janeiro, RJ</p>
+      </div>
+    </div>
+    <p class="footer__mark x" data-watermark aria-hidden="true">ARTPROHUB</p>
+  </footer>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/SplitText.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.3.15/dist/lenis.min.js"></script>
+<script src="app.js"></script>
+<script src="hero-bg.js"></script>
+</body>
+</html>

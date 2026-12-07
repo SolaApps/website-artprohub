@@ -23,7 +23,7 @@
    LAYOUT: estrutura da página Encaixe (hero central, cards com cenas, passos, fechamento, rodapé em cortina) em coluna de link tree. */
 :root{color-scheme:dark;--bg:#0E0F12;--card:#14161A;--card2:#1A1C21;--line:#262930;--ink:#F4F4F2;--mute:#A3A7AE;--or:#F27A1A;--or2:#FF9A45;--ease:cubic-bezier(.2,.8,.2,1)}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:84px}
+html{scroll-padding-top:84px;overflow-x:hidden}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip}
 a{color:inherit}
 img{max-width:100%}
@@ -182,7 +182,7 @@ main{position:relative;z-index:1;background:var(--bg)}
 /* entradas (só com JS) */
 .js [data-reveal]{opacity:0;transform:translateY(28px)}
 .js [data-split-load],.js [data-text-reveal]{visibility:hidden}
-.js .fan img,.js .tag,.js .links>*,.js .hero__trust,.js .hero__mark{opacity:0}
+.js .fan img,.js .tag,.js .links>*,.js .hero__trust,.js .hero__mark,.js .hero__sub{opacity:0}
 @media(prefers-reduced-motion:reduce){.lk--main .pulse{animation:none}*{transition:none!important}}
 </style>
 </head>
@@ -233,7 +233,7 @@ main{position:relative;z-index:1;background:var(--bg)}
     <canvas class="hero__bg" data-hero-bg aria-hidden="true"></canvas>
     <svg class="hero__mark" role="img" aria-label="Símbolo ArtProHub"><use href="#logo"/></svg>
     <h1 class="hero__title x" id="hero-title" data-split-load>Tudo pra alavancar sua <span class="t-or">carreira</span></h1>
-    <p class="hero__sub" data-split-load>Marketing esportivo para clubes, atletas e campeonatos. Flyers, motion e highlights com cara de jogo grande.</p>
+    <p class="hero__sub">Marketing esportivo para clubes, atletas e campeonatos. Flyers, motion e highlights com cara de jogo grande.</p>
 
     <nav class="links" aria-label="Links principais">
       <a class="lk lk--main" href="https://wa.me/5521985146360?text=Ol%C3%A1.+Boa+tarde.+Gostaria+de+fazer+um+or%C3%A7amento%3F" target="_blank" rel="noopener">

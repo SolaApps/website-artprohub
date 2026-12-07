@@ -70,6 +70,7 @@
         },
       });
     });
+    intro.fromTo(".hero__sub", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.9 }, 0.45);
     intro.fromTo(".links > *", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.9, stagger: 0.09 }, 0.55)
       .fromTo(".hero__trust", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.8 }, 0.95)
       .fromTo(".fan img", { opacity: 0, y: 120 }, { opacity: 1, y: 0, duration: 1.3, stagger: 0.12, ease: "expo.out" }, 0.9)
